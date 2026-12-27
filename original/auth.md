@@ -8,7 +8,7 @@
 *Dave Presotto, Avaya Labs and Bell Labs*\
 *Sean Quinlan, Bell Labs*
 
-<samp>{rsc,ehg,rob,presotto,seanq}@plan9.bell-labs.com</samp>
+<samp>{rsc,ehg,rob,presotto,seanq}<span>@</span>plan9.bell-labs.com</samp>
 
 </div>
 

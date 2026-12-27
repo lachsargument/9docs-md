@@ -2,8 +2,9 @@
 
 # GEFS, A Good Enough File System
 
-*Ori Bernstein*\
-*ori@eigenstate.org*
+*Ori Bernstein*
+
+<samp>ori<span>@</span>eigenstate.org</samp>
 
 </div>
 
