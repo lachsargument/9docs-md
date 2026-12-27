@@ -5,7 +5,7 @@
 *Dave Presotto*\
 *Phil Winterbottom*
 
-<samp>presotto,philw<span>@</span>plan9.bell-labs.com</samp>
+presotto,philw<span>@</span>plan9.bell-labs.com
 
 </div>
 
