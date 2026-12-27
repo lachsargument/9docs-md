@@ -10,6 +10,8 @@ Markdown editions of the documents under `/sys/doc` in the Plan 9 source tree.
 | Security in Plan 9 | [auth.md](original/auth.md) |
 | GEFS, A Good Enough File System | [gefs.md](original/gefs.md) |
 
+Translations: [简体中文](zh-CN/README.md)
+
 Converted from the troff sources in [9front](https://9front.org/)
 `sys/doc` (commit `ad5798ef9`).\
 Diagrams were cropped from the PDFs at [9p.io/sys/doc](https://9p.io/sys/doc/),
