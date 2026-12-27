@@ -218,6 +218,8 @@ F_{S}\to P_{S}{:} & \texttt{ok +OK POP3 }\textit{challenge}
 \end{array}
 ```
 
+<p></p>
+
 Having obtained the challenge, the server greets the client:
 
 ```math
@@ -225,6 +227,8 @@ Having obtained the challenge, the server greets the client:
 P_{S}\to P_{C}{:} & \texttt{+OK POP3 }\textit{challenge}
 \end{array}
 ```
+
+<p></p>
 
 The client then uses an APOP conversation with its `factotum` to obtain a response:
 
@@ -240,6 +244,8 @@ F_{C}\to P_{C}{:} & \texttt{ok APOP gre }\textit{response}
 \end{array}
 ```
 
+<p></p>
+
 `Factotum` requires that `start` requests include a `proto` attribute, and the APOP module requires an additional `role` attribute, but the other attributes are optional and only restrict the key space. Before responding to the `start` transaction, the client `factotum` looks for a key to use for the rest of the conversation. Because of the arguments in the `start` request, the key must have public attributes `proto=apop` and `server=x.y.com`; as mentioned earlier, the APOP module additionally requires that the key have `user` and `!password` attributes. Now that the client has obtained a response from its `factotum`, it echoes that response to the server:
 
 ```math
@@ -247,6 +253,8 @@ F_{C}\to P_{C}{:} & \texttt{ok APOP gre }\textit{response}
 P_{C}\to P_{S}{:} & \texttt{APOP gre }\textit{response}
 \end{array}
 ```
+
+<p></p>
 
 Similarly, the server passes this message to its `factotum` and obtains another to send back.
 
@@ -260,6 +268,8 @@ P_{S}\to P_{C}{:} & \texttt{+OK welcome}
 \end{array}
 ```
 
+<p></p>
+
 Now the authentication protocol is done, and the server can retrieve information about what the protocol established.
 
 ```math
@@ -269,6 +279,8 @@ F_{S}\to P_{S}{:} & \texttt{ok client=gre} \\
  & \texttt{capability=}\textit{capability}
 \end{array}
 ```
+
+<p></p>
 
 The `authinfo` data is a list of *attr=value* pairs, here a client user name and a capability. (Protocols that establish shared secrets or provide mutual authentication indicate this by adding appropriate *attr=value* pairs.) The capability can be used by the server to change its identity to that of the client, as described earlier. Once it has changed its identity, the server can access and serve the client’s mailbox.
 
@@ -294,6 +306,8 @@ F_{C}\to P_{C}{:} & \texttt{needkey proto=apop} \\
  & \texttt{server=x.y.com user? !password?}
 \end{array}
 ```
+
+<p></p>
 
 A typical client would then prompt the user for the desired key information, create a new key via the `ctl` file, and then reissue the `start` request. If the `needkey` file is open, then instead of failing, the transaction will block, and the next read from the `/mnt/factotum/needkey` file will return a line of the form
 
@@ -356,6 +370,8 @@ S\to C{:} & K_{n}\{\mathit{nonce}_{C},\mathit{counter}\}
 \end{array}
 ```
 
+<p></p>
+
 (Here $`K\{x\}`$ indicates $`x`$ encrypted with DES key $`K`$.) The first two messages exchange nonces and server identification. After this initial exchange, the client contacts the authentication server to obtain a pair of encrypted tickets, one encrypted with the client key and one with the server key. The client relays the server ticket to the server. The server believes that the ticket is new because it contains $`\mathit{nonce}_{S}`$ and that the ticket is from the authentication server because it is encrypted in the server key $`K_{S}`$. The ticket is basically a statement from the authentication server that now $`\mathit{uid}_{C}`$ and $`\mathit{uid}_{S}`$ share a secret $`K_{n}`$. The authenticator $`K_{n}\{\mathit{nonce}_{S},\mathit{counter}\}`$ convinces the server that the client knows $`K_{n}`$ and thus must be $`\mathit{uid}_{C}`$. Similarly, authenticator $`K_{n}\{\mathit{nonce}_{C},\mathit{counter}\}`$ convinces the client that the server knows $`K_{n}`$ and thus must be $`\mathit{uid}_{S}`$. Tickets can be reused, without contacting the authentication server again, by incrementing the counter before each authenticator is generated.
 
 In the future we hope to introduce a public key version of p9sk1, which would allow authentication even when the authentication server is not available.
@@ -384,6 +400,8 @@ S\to C{:} & K_{n}\{\mathit{nonce}_{C}\}
 \end{array}
 ```
 
+<p></p>
+
 The password protocol is:
 
 ```math
@@ -394,6 +412,8 @@ C\to A{:} & K_{n}\{\mathit{password}_{\mathit{old}},\mathit{password}_{\mathit{n
 A\to C{:} & \mathit{OK}
 \end{array}
 ```
+
+<p></p>
 
 To avoid replay attacks, the pre-encryption clear text for each of the protocols (as well as for p9sk1) includes a tag indicating the encryption’s role in the protocol. We elided them in these outlines.
 
@@ -408,6 +428,8 @@ The metaprotocol is simple. The callee sends a null-terminated string of the for
 \texttt{v.}n\texttt{ }\mathit{proto}_{1}\texttt{@}\mathit{domain}_{1}\texttt{ }\mathit{proto}_{2}\texttt{@}\mathit{domain}_{2}\texttt{ ...}
 \end{array}
 ```
+
+<p></p>
 
 where *n* is a decimal version number, $`\mathit{proto}_{k}`$ is the name of a protocol for which the `factotum` has a key, and $`\mathit{domain}_{k}`$ is the name of the domain in which the key is valid. The caller then responds
 
@@ -516,6 +538,8 @@ S\to C{:} & S,g^{y},\mathit{hash}(g^{\mathit{xy}},C,S) \\
 C\to S{:} & \mathit{hash}(g^{\mathit{xy}},S,C)
 \end{array}
 ```
+
+<p></p>
 
 where $`H`$ is a preshared secret between client $`C`$ and server $`S`$. There are several variants of PAK, all presented in papers mainly concerned with proofs of cryptographic properties. To aid implementers, we have distilled a description of the specific version we use into an Appendix to this paper. The Plan 9 open source license provides for use of Lucent’s encrypted key exchange patents in this context.
 
