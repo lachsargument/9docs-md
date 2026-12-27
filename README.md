@@ -2,15 +2,10 @@
 
 Markdown editions of the documents under `/sys/doc` in the Plan 9 source tree.
 
-| Paper | English (original) |
-|---|---|
-| Plan 9 from Bell Labs | [9.md](original/9.md) |
-| The Use of Name Spaces in Plan 9 | [names.md](original/names.md) |
-| The Organization of Networks in Plan 9 | [net.md](original/net.md) |
-| Security in Plan 9 | [auth.md](original/auth.md) |
-| GEFS, A Good Enough File System | [gefs.md](original/gefs.md) |
-
-Translations: [简体中文](zh-CN/README.md)
+| Language | Read | Status |
+|---|---|---|
+| English (original) | [original/](original/README.md) | In progress |
+| 简体中文 | [zh-CN/](zh-CN/README.md) | In progress |
 
 Converted from the troff sources in [9front](https://9front.org/)
 `sys/doc` (commit `ad5798ef9`).\
